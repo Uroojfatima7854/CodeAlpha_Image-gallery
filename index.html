@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+h1{
+    margin:20px;
+}
+
+/* Buttons */
+.buttons button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    background:#333;
+    color:#fff;
+    cursor:pointer;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.buttons button:hover{
+    background:orange;
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:20px;
+    padding:10px;
+}
+
+/* Cards */
+.card{
+    display:block;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+.card img:hover{
+    transform:scale(1.08);
+    filter:brightness(80%);
+}
+</style>
+</head>
+
+<body>
+
+<h1>My Image Gallery</h1>
+
+<div class="buttons">
+    <button onclick="filter('all')">All</button>
+    <button onclick="filter('nature')">Nature</button>
+    <button onclick="filter('animals')">Animals</button>
+    <button onclick="filter('flowers')">Flowers</button>
+    <button onclick="filter('cities')">Cities</button>
+</div>
+
+<div class="gallery">
+
+    <!-- NATURE -->
+    <div class="card nature">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600">
+    </div>
+
+    <div class="card nature">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600">
+    </div>
+
+    <div class="card nature">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600">
+    </div>
+
+    <div class="card nature">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600">
+    </div>
+
+    <!-- ANIMALS -->
+    <div class="card animals">
+        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600">
+    </div>
+
+    <div class="card animals">
+        <img src="https://images.unsplash.com/photo-1501706362039-c06b2d715385?w=600">
+    </div>
+
+    <div class="card animals">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=600">
+    </div>
+
+
+
+    <!--  FLOWERS -->
+    <div class="card flowers">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600">
+    </div>
+
+    <div class="card flowers">
+        <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=600">
+    </div>
+
+    <div class="card flowers">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600">
+    </div>
+
+    <div class="card flowers">
+        <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=600">
+    </div>
+
+    <!--  CITIES -->
+    <div class="card cities">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600">
+    </div>
+
+    <div class="card cities">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600">
+    </div>
+
+    <div class="card cities">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=600">
+    </div>
+
+    <div class="card cities">
+        <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600">
+    </div>
+
+</div>
+
+<script>
+function filter(category){
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        if(category === "all"){
+            card.style.display = "block";
+        }
+        else if(card.classList.contains(category)){
+            card.style.display = "block";
+        }
+        else{
+            card.style.display = "none";
+        }
+    });
+}
+
+// default show all
+filter('all');
+</script>
+
+</body>
+</html>
